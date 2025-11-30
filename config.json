@@ -1,0 +1,16 @@
+{
+  "tests": [
+    {
+      "name": "Example: Homepage Check",
+      "url": "https://example.com",
+      "checks": [
+        {
+          "name": "Page loads successfully",
+          "type": "exists",
+          "selector": "body"
+        }
+      ]
+    }
+  ]
+}
+

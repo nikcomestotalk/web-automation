@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Test Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: #28a745;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .header .status {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .summary-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .summary-item .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .summary-item .label {
+            color: #666;
+            margin-top: 5px;
+        }
+        .tests {
+            padding: 30px;
+        }
+        .test-card {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .test-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-header.passed {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .test-header.failed {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+        .test-header h3 {
+            color: #333;
+            font-size: 1.2em;
+        }
+        .test-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        .status-passed {
+            background: #28a745;
+            color: white;
+        }
+        .status-failed {
+            background: #dc3545;
+            color: white;
+        }
+        .test-body {
+            padding: 20px;
+        }
+        .test-info {
+            margin-bottom: 15px;
+        }
+        .test-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .test-info strong {
+            color: #333;
+        }
+        .error-message {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        .screenshot {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .screenshot img {
+            max-width: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .video {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .video video {
+            max-width: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .video a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .video a:hover {
+            text-decoration: underline;
+        }
+        .timestamp {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Automation Test Report</h1>
+            <div class="status">
+                ✅ All Tests Passed
+            </div>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">5</div>
+                <div class="label">Total Tests</div>
+            </div>
+            <div class="summary-item">
+                <div class="value" style="color: #28a745;">5</div>
+                <div class="label">Passed</div>
+            </div>
+            <div class="summary-item">
+                <div class="value" style="color: #dc3545;">0</div>
+                <div class="label">Failed</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">146.32s</div>
+                <div class="label">Total Duration</div>
+            </div>
+        </div>
+        
+        <div class="tests">
+            <h2>Test Results</h2>
+
+            <div class="test-card">
+                <div class="test-header passed">
+                    <h3>Challan flow </h3>
+                    <span class="test-status status-passed">PASSED</span>
+                </div>
+                <div class="test-body">
+                    <div class="test-info">
+                        <p><strong>URL:</strong> <a href="https://www.carinfo.app/" target="_blank">https://www.carinfo.app/</a></p>
+                        <p><strong>Final URL:</strong> https://m.carinfo.app/challan-pay?vehicleNum=DL9CBB9922&challanNum=HR446549250603030960&mobileNum=9911121780&utm_source=&utm_medium=carinfo-web&utm_term=&appVersion=0&trackId=Whw%2FBACVdQE6bXZ0UFSUsoGGsJs2l27MLlkKw6pxfo9CWDsh6ESZ047CJs4Qa7sPWCiyGRslxMrtGI6QGTdLPv%2FoGy6%2BCTydcbbf0dKVub4bRjv9qDYn3dKOSpUAKwxafO5yKdRj2QXHLxfPy14CernrDQFhQW1fRk8zioDSdL2w6k3uZCvtLcmavItFczc8xVp6K0QaaSJZDag985t5r2XtxlJbmJlmtHxMkvfQdkY%3D&assetSource=strip</p>
+                        <p><strong>Page Title:</strong> CarInfo</p>
+                        <p><strong>Duration:</strong> 20.14 seconds</p>
+                    </div>
+
+                    <div class="screenshot">
+                        <h4>Screenshot</h4>
+                        <img src="screenshots/Challan_flow_.png" alt="Screenshot of Challan flow ">
+                    </div>
+
+                    <div class="video">
+                        <h4>Video Recording</h4>
+                        <video controls width="100%" style="max-width: 800px;">
+                            <source src="videos/Challan_flow_.webm" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p><a href="videos/Challan_flow_.webm" download>Download Video</a></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="test-card">
+                <div class="test-header passed">
+                    <h3>Insurance flow first</h3>
+                    <span class="test-status status-passed">PASSED</span>
+                </div>
+                <div class="test-body">
+                    <div class="test-info">
+                        <p><strong>URL:</strong> <a href="https://www.carinfo.app/" target="_blank">https://www.carinfo.app/</a></p>
+                        <p><strong>Final URL:</strong> https://www.icicilombard.com/motor-insurance/car-insurance-app/select-plans</p>
+                        <p><strong>Page Title:</strong> car-insurance-app</p>
+                        <p><strong>Duration:</strong> 24.77 seconds</p>
+                    </div>
+
+                    <div class="screenshot">
+                        <h4>Screenshot</h4>
+                        <img src="screenshots/Insurance_flow_first.png" alt="Screenshot of Insurance flow first">
+                    </div>
+
+                    <div class="video">
+                        <h4>Video Recording</h4>
+                        <video controls width="100%" style="max-width: 800px;">
+                            <source src="videos/Insurance_flow_first.webm" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p><a href="videos/Insurance_flow_first.webm" download>Download Video</a></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="test-card">
+                <div class="test-header passed">
+                    <h3>Insurance flow second</h3>
+                    <span class="test-status status-passed">PASSED</span>
+                </div>
+                <div class="test-body">
+                    <div class="test-info">
+                        <p><strong>URL:</strong> <a href="https://www.carinfo.app/" target="_blank">https://www.carinfo.app/</a></p>
+                        <p><strong>Final URL:</strong> https://ci.policybazaar.com/v2/quotes?id=VHlOQVlWOEg4OUhkQ2xidkIrazJ2dGwwZFpYYWp5R2dwYkZxVDVvUTNRRT0%3d&id2=b3gzTHNGNUQzQm14Q1gvZXlQbkdTZz09&t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnF1aXJ5SWQiOiI5MjEwMTg5MjciLCJuYmYiOjE3NjQ0NDIzODEsImV4cCI6MTc2OTcxMjc4MSwiaWF0IjoxNzY0NDQyMzgxLCJpc3MiOiJDYXJDSiJ9.MsZkogG2tpIO_iaxxHeJqrbNClWQTmL1CRXvXN1QHkY</p>
+                        <p><strong>Page Title:</strong> Car Insurance</p>
+                        <p><strong>Duration:</strong> 23.65 seconds</p>
+                    </div>
+
+                    <div class="screenshot">
+                        <h4>Screenshot</h4>
+                        <img src="screenshots/Insurance_flow_second.png" alt="Screenshot of Insurance flow second">
+                    </div>
+
+                    <div class="video">
+                        <h4>Video Recording</h4>
+                        <video controls width="100%" style="max-width: 800px;">
+                            <source src="videos/Insurance_flow_second.webm" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p><a href="videos/Insurance_flow_second.webm" download>Download Video</a></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="test-card">
+                <div class="test-header passed">
+                    <h3>Insurance flow bike</h3>
+                    <span class="test-status status-passed">PASSED</span>
+                </div>
+                <div class="test-body">
+                    <div class="test-info">
+                        <p><strong>URL:</strong> <a href="https://www.carinfo.app/" target="_blank">https://www.carinfo.app/</a></p>
+                        <p><strong>Final URL:</strong> https://twowheeler.policybazaar.com/quotesV2?enquiryId=znb60y8RRlw0xWcsrfAA0DPo0VAk5CyYqN1nArx1FBA%3D&eid=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbnF1aXJ5SWQiOiJ6bmI2MHk4UlJsdzB4V2NzcmZBQTBEUG8wVkFrNUN5WXFOMW5BcngxRkJBPSIsImlhdCI6MTc2NDQ0MjQxMiwibmJmIjoxNzY0NDQyNDEyLCJleHAiOjE3Njk3MTI4MTIsImlzcyI6IlR3b1doZWVsZXJfQVBJIiwiYXVkIjoiVHdvV2hlZWxlcl9BUEkifQ.pmbBIKuQQfHu4kThSxup4nwhr9BrSuu_DVheYPRbk_Y</p>
+                        <p><strong>Page Title:</strong> Two Wheeler Insurance- Buy Bike Insurance in 60 Seconds | PolicyBazaar</p>
+                        <p><strong>Duration:</strong> 41.79 seconds</p>
+                    </div>
+
+                    <div class="screenshot">
+                        <h4>Screenshot</h4>
+                        <img src="screenshots/Insurance_flow_bike.png" alt="Screenshot of Insurance flow bike">
+                    </div>
+
+                    <div class="video">
+                        <h4>Video Recording</h4>
+                        <video controls width="100%" style="max-width: 800px;">
+                            <source src="videos/Insurance_flow_bike.webm" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p><a href="videos/Insurance_flow_bike.webm" download>Download Video</a></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="test-card">
+                <div class="test-header passed">
+                    <h3>Service History Flow</h3>
+                    <span class="test-status status-passed">PASSED</span>
+                </div>
+                <div class="test-body">
+                    <div class="test-info">
+                        <p><strong>URL:</strong> <a href="https://www.carinfo.app/" target="_blank">https://www.carinfo.app/</a></p>
+                        <p><strong>Final URL:</strong> https://www.carinfo.app/service-history/confirm-details</p>
+                        <p><strong>Page Title:</strong> CarInfo</p>
+                        <p><strong>Duration:</strong> 35.96 seconds</p>
+                    </div>
+
+                    <div class="screenshot">
+                        <h4>Screenshot</h4>
+                        <img src="screenshots/Service_History_Flow.png" alt="Screenshot of Service History Flow">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="timestamp">
+            Report generated at 2025-11-30 00:24:25 UTC
+        </div>
+    </div>
+</body>
+</html>

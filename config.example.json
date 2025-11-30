@@ -1,0 +1,216 @@
+{
+  "tests": [
+    {
+      "name": "Example: Homepage Check",
+      "url": "https://example.com",
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Wait for page to load",
+          "milliseconds": 2000
+        }
+      ],
+      "checks": [
+        {
+          "name": "Page loads successfully",
+          "type": "exists",
+          "selector": "body"
+        },
+        {
+          "name": "Title contains text",
+          "type": "text",
+          "selector": "h1",
+          "expected_text": "Example"
+        }
+      ]
+    },
+    {
+      "name": "Example: Login Flow",
+      "url": "https://example.com/login",
+      "cookies_file": "cookies.txt",
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "accept-language": "en-US,en;q=0.9"
+      },
+      "steps": [
+        {
+          "type": "fill",
+          "name": "Enter username",
+          "selector": "input[name='username']",
+          "value": "testuser"
+        },
+        {
+          "type": "fill",
+          "name": "Enter password",
+          "selector": "input[type='password']",
+          "value": "testpass"
+        },
+        {
+          "type": "click",
+          "name": "Click login button",
+          "selector": "button[type='submit']"
+        },
+        {
+          "type": "wait_for_navigation",
+          "name": "Wait for redirect after login"
+        }
+      ],
+      "checks": [
+        {
+          "name": "User is logged in",
+          "type": "text",
+          "selector": ".user-menu",
+          "expected_text": "Welcome"
+        }
+      ]
+    },
+    {
+      "name": "Example: Search Flow",
+      "url": "https://example.com",
+      "steps": [
+        {
+          "type": "click",
+          "name": "Click search tab",
+          "selector": "a[href*='search']"
+        },
+        {
+          "type": "fill",
+          "name": "Enter search query",
+          "selector": "input[type='search']",
+          "value": "test query"
+        },
+        {
+          "type": "click",
+          "name": "Click search button",
+          "selector": "button:has-text('Search')"
+        },
+        {
+          "type": "wait_for_navigation",
+          "name": "Wait for results page"
+        }
+      ],
+      "checks": [
+        {
+          "name": "Search results displayed",
+          "type": "exists",
+          "selector": ".search-results"
+        },
+        {
+          "name": "Results contain search term",
+          "type": "text",
+          "selector": ".search-results",
+          "expected_texts": ["test query"]
+        }
+      ]
+    },
+    {
+      "name": "Example: Mobile View Test",
+      "url": "https://example.com",
+      "device": "iPhone 13",
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Wait for page load",
+          "milliseconds": 2000
+        }
+      ],
+      "checks": [
+        {
+          "name": "Mobile layout is responsive",
+          "type": "exists",
+          "selector": ".mobile-menu"
+        }
+      ]
+    },
+    {
+      "name": "Example: Form Submission",
+      "url": "https://example.com/contact",
+      "steps": [
+        {
+          "type": "fill",
+          "name": "Enter name",
+          "selector": "input[name='name']",
+          "value": "John Doe"
+        },
+        {
+          "type": "fill",
+          "name": "Enter email",
+          "selector": "input[type='email']",
+          "value": "john@example.com"
+        },
+        {
+          "type": "fill",
+          "name": "Enter message",
+          "selector": "textarea[name='message']",
+          "value": "Test message"
+        },
+        {
+          "type": "click",
+          "name": "Submit form",
+          "selector": "button[type='submit']"
+        },
+        {
+          "type": "wait",
+          "name": "Wait for submission",
+          "milliseconds": 2000
+        }
+      ],
+      "checks": [
+        {
+          "name": "Success message displayed",
+          "type": "text",
+          "selector": ".success-message",
+          "expected_text": "Thank you"
+        }
+      ]
+    },
+    {
+      "name": "Example: URL Verification",
+      "url": "https://example.com",
+      "steps": [
+        {
+          "type": "click",
+          "name": "Click link",
+          "selector": "a[href='/about']"
+        },
+        {
+          "type": "wait_for_navigation",
+          "name": "Wait for navigation"
+        }
+      ],
+      "checks": [
+        {
+          "name": "URL contains expected path",
+          "type": "url",
+          "expected_url_contains": "/about"
+        }
+      ]
+    },
+    {
+      "name": "Example: Numeric Check",
+      "url": "https://example.com/pricing",
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Wait for prices to load",
+          "milliseconds": 2000
+        }
+      ],
+      "checks": [
+        {
+          "name": "Price is greater than 0",
+          "type": "number",
+          "selector": ".price",
+          "greater_than": 0
+        },
+        {
+          "name": "Price is less than 1000",
+          "type": "number",
+          "selector": ".price",
+          "less_than": 1000
+        }
+      ]
+    }
+  ]
+}
